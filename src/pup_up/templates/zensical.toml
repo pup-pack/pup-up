@@ -1,3 +1,6 @@
+# WHY: Distribute updated documentation without replacing local settings.
+refresh_header = true
+
 # Existing values always win, including complete arrays and custom tables.
 # WHY: Omitting nav asks Zensical to discover pages automatically.
 [project]

@@ -123,6 +123,31 @@ unknown = 42
     assert config.read_text(encoding="utf-8") == result
 
 
+@pytest.mark.parametrize("old_header", ["", "# Old instructions\n# More notes\n\n"])
+def test_header_only_update(
+    config: Path, old_header: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Propagate documentation changes even when no settings need updating."""
+    template = config.parents[1] / "templates" / "ALL-PY" / "zensical.toml.template"
+    header = "# === STANDARD ===\n# WHAT: Build the site.\n\n# HOW: Preview it.\n\n"
+    template.write_text(header + _TEMPLATE, encoding="utf-8")
+    body = _TEMPLATE.replace('site_name = "Docs"', '# Local note\nsite_name = "Course"')
+    config.write_text(old_header + body, encoding="utf-8")
+
+    _sync(config)
+    assert "+# HOW: Preview it." in capsys.readouterr().out
+    assert config.read_text(encoding="utf-8") == old_header + body
+
+    _sync(config, write=True)
+    result = config.read_text(encoding="utf-8")
+    assert result == header + body
+    assert tomllib.loads(result) == tomllib.loads(body)
+    capsys.readouterr()
+    _sync(config, write=True)
+    assert "CURRENT" in capsys.readouterr().out
+    assert config.read_text(encoding="utf-8") == result
+
+
 def test_automatic_navigation(config: Path) -> None:
     """Supply missing metadata while leaving navigation automatic."""
     config.write_text("[project]\n", encoding="utf-8")

@@ -93,7 +93,8 @@ uvx pup-up --write .gitattributes .github/.yamllint.yml .github/workflows/links.
 
 Preview documentation settings with `uvx pup-up --diff zensical.toml`.
 For an existing file, `pup-up` adds missing template settings and keeps
-saved values, comments, and array order.
+saved values, comments within the configuration, and array order.
+Opening comments come from the template when provided.
 Omitting `nav` keeps automatic navigation enabled.
 Review additions before using `--write`, especially if you deliberately
 omitted a plugin or another default.

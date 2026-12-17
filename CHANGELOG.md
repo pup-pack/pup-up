@@ -25,6 +25,9 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 - Updated with pup-up.
 - Updated to pup-core v0.4.0.
+- Refresh opening comments in `zensical.toml` from the template even when
+  settings are current.
+  Preserve local values and comments within the configuration.
 
 ### Removed
 

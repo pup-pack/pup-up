@@ -69,6 +69,11 @@ Existing values take precedence, including site metadata, analytics,
 theme options, and complete arrays such as ordered JavaScript modules.
 Changing a template default leaves an existing value unchanged.
 
+When `refresh_header` is enabled, opening comments from the template
+replace the comments and blank lines before the first TOML statement.
+Keep repository-specific notes beside the settings they explain.
+A template without opening comments leaves the local header intact.
+
 The policy in `src/pup_up/templates/zensical.toml` lists project keys
 whose absence has meaning.
 For example, omitting `nav` lets Zensical discover pages automatically.

@@ -12,6 +12,16 @@ from tomlkit.items import AoT, Table
 _POLICY = tomllib.loads(Path(__file__).with_suffix(".toml").read_text(encoding="utf-8"))
 
 
+def _opening_comments(text: str) -> str:
+    """Read only the comments and blank lines before the first TOML statement."""
+    end = 0
+    for line in text.splitlines(keepends=True):
+        if line.strip() and not line.lstrip().startswith("#"):
+            break
+        end += len(line)
+    return text[:end]
+
+
 def _add_default(current: MutableMapping[str, Any], key: str, value: Any) -> None:
     """Keep section headings attached to the following table."""
     if isinstance(current, Table) and not isinstance(value, (Table, AoT)):
@@ -62,8 +72,13 @@ def merge_zensical_configuration(
             return rendered_text
 
         source = "repository file"
-        current = tomlkit.parse(existing_text)
         expected = tomllib.loads(existing_text)
+        if _POLICY["refresh_header"]:
+            header = _opening_comments(rendered_text)
+            if header.strip():
+                body = existing_text.removeprefix(_opening_comments(existing_text))
+                existing_text = header + ("" if header.endswith("\n") else "\n") + body
+        current = tomlkit.parse(existing_text)
         if not isinstance(expected.get("project", {}), dict):
             raise TypeError("Expected a [project] table.")
 
