@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import pytest
 from pytest import CaptureFixture
 
 from pup_up.commands import update
@@ -153,3 +154,85 @@ version = "0.1.0"
 
     assert exit_code == 0
     assert "CURRENT       .editorconfig [ALL]" in captured.out
+
+
+@pytest.mark.parametrize(
+    ("relative_path", "header", "protected"),
+    [
+        (
+            "prek.toml",
+            "# prek.toml (ALL-PY-SRC-REPOS + CUSTOM)",
+            True,
+        ),
+        (
+            ".markdownlint.jsonc",
+            "// .markdownlint.jsonc (ALL-REPOS + CUSTOM)",
+            True,
+        ),
+        (
+            "sit.ps1",
+            "#Requires -Version 5.1\n\n<#\nsit.ps1 (ALL-PY-REPOS + CUSTOM)\n#>",
+            True,
+        ),
+        ("AGENTS.md", r"# .\AGENTS.md (ALL-PY-REPOS + CUSTOM)", True),
+        (
+            ".github/workflows/links.yml",
+            "# .github/workflows/links.yml (CUSTOM)",
+            True,
+        ),
+        ("prek.toml", "# CUSTOM: ordinary configuration note", False),
+        ("prek.toml", "# .gitattributes (ALL-REPOS + CUSTOM)", False),
+        (
+            "prek.toml",
+            "# prek.toml (ALL-PY-SRC-REPOS)\n# CUSTOM: local comment",
+            False,
+        ),
+        (
+            "prek.toml",
+            "# standard header\n" * 10 + "# prek.toml (ALL-PY-SRC-REPOS + CUSTOM)",
+            False,
+        ),
+    ],
+)
+def test_custom_header_protection(
+    tmp_path: Path,
+    capsys: CaptureFixture[str],
+    relative_path: str,
+    header: str,
+    protected: bool,
+) -> None:
+    """Only an explicit custom file-name header should protect a managed file."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / ".git").mkdir()
+    target = repo / relative_path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    current = header + "\nlocal content\n"
+    target.write_text(current, encoding="utf-8")
+
+    templates = tmp_path / "templates"
+    canonical = templates / "ALL" / relative_path
+    canonical.parent.mkdir(parents=True)
+    desired = "standard content\n"
+    canonical.write_text(desired, encoding="utf-8")
+
+    assert update.run(root=repo, show_diff=True, templates_path=templates) == 0
+    output = capsys.readouterr().out
+    status = "PROTECTED" if protected else "WOULD CHANGE"
+    assert f"{status:13} {relative_path} [ALL]" in output
+    assert ("[pup-up] diff:" in output) is not protected
+    assert target.read_text(encoding="utf-8") == current
+
+    assert (
+        update.run(
+            root=repo,
+            write=True,
+            selected_paths=(Path(relative_path),),
+            templates_path=templates,
+        )
+        == 0
+    )
+    output = capsys.readouterr().out
+    status = "PROTECTED" if protected else "CHANGED"
+    assert f"{status:13} {relative_path} [ALL]" in output
+    assert target.read_text(encoding="utf-8") == (current if protected else desired)

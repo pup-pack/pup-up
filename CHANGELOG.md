@@ -11,6 +11,11 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Protect managed files with explicit CUSTOM file-name headers from
+  automatic replacement, preserving repository-specific settings.
+
 ---
 
 ## [0.3.0] - 2026-12-15

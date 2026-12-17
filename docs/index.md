@@ -61,6 +61,12 @@ should not be overwritten automatically.
 Examples include source code, tests, notebooks, data files,
 SQL files, and project-specific documentation.
 
+A managed file with an explicit `(CUSTOM)` or `+ CUSTOM` file-name
+annotation in the first ten lines is reported as protected and is not
+overwritten, even when explicitly selected with `--write`.
+For example, `# prek.toml (ALL-PY-SRC-REPOS + CUSTOM)`.
+Ordinary `CUSTOM:` comments do not protect a file.
+
 ### Zensical Configuration
 
 A new `zensical.toml` receives the rendered template.

@@ -179,7 +179,8 @@ def _plan_one_template_file(
     relative_path = Path(template_file.target_path)
     current_text = _read_current_text(target.root, relative_path)
 
-    if relative_path.as_posix() in protected_paths:
+    custom_header = _has_custom_header(relative_path, current_text)
+    if relative_path.as_posix() in protected_paths or custom_header:
         return PlannedFile(
             path=relative_path,
             status="protected",
@@ -187,6 +188,7 @@ def _plan_one_template_file(
             source_path=f"{template_file.layer}/{template_file.template_path}",
             current_text=current_text,
             desired_text=desired_text,
+            diagnostic="Preserving custom file header." if custom_header else None,
         )
 
     diagnostic = None
@@ -210,6 +212,28 @@ def _plan_one_template_file(
         desired_text=None if diagnostic else desired_text,
         diagnostic=diagnostic,
     )
+
+
+def _has_custom_header(path: Path, current_text: str | None) -> bool:
+    """Recognize an explicit CUSTOM annotation in a managed file-name header.
+
+    Inspect the first ten lines, where standard template headers appear.
+    Match the repository-relative file name itself; ordinary CUSTOM notes
+    are not protection markers.
+    """
+    if current_text is None:
+        return False
+
+    prefix = f"{path.as_posix()} ("
+    for line in current_text.splitlines()[:10]:
+        header = line.strip().removeprefix("#").removeprefix("//").strip()
+        header = header.replace("\\", "/").removeprefix("./")
+        if header.startswith(prefix):
+            annotation, closing, _ = header[len(prefix) :].partition(")")
+            if closing and (annotation == "CUSTOM" or annotation.endswith(" + CUSTOM")):
+                return True
+
+    return False
 
 
 def _file_status(
