@@ -10,7 +10,7 @@ from pup_core.templates.types import TemplateFile, TemplateSnapshot
 
 from pup_up.base.errors import PupUpError, UnsafePathError
 from pup_up.base.types import FileStatus, PlannedFile, UpdatePlan
-from pup_up.templates.zensical import preserve_zensical_navigation
+from pup_up.templates.zensical import merge_zensical_configuration
 
 __all__ = [
     "FileReadError",
@@ -189,16 +189,17 @@ def _plan_one_template_file(
             desired_text=desired_text,
         )
 
-    if relative_path == Path("zensical.toml") and current_text is not None:
-        desired_text = preserve_zensical_navigation(
-            existing_text=current_text,
-            rendered_text=desired_text,
-        )
-
-    status = _file_status(
-        current_text=current_text,
-        desired_text=desired_text,
-    )
+    diagnostic = None
+    try:
+        if relative_path == Path("zensical.toml"):
+            if current_text is None and (target.root / relative_path).exists():
+                raise ValueError("Existing path is not a readable UTF-8 file.")
+            desired_text = merge_zensical_configuration(current_text, desired_text)
+    except ValueError as exc:
+        status: FileStatus = "protected"
+        diagnostic = f"Skipping zensical.toml: {exc}"
+    else:
+        status = _file_status(current_text=current_text, desired_text=desired_text)
 
     return PlannedFile(
         path=relative_path,
@@ -206,7 +207,8 @@ def _plan_one_template_file(
         source_layer=template_file.layer,
         source_path=f"{template_file.layer}/{template_file.template_path}",
         current_text=current_text,
-        desired_text=desired_text,
+        desired_text=None if diagnostic else desired_text,
+        diagnostic=diagnostic,
     )
 
 

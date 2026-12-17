@@ -35,6 +35,8 @@ def print_update_plan(plan: UpdatePlan, *, write: bool) -> None:
         status = _status_label(file.status, write=write)
         source_label = f" [{file.source_layer}]" if file.source_layer else ""
         print(f"{status:13} {file.path.as_posix()}{source_label}")
+        if file.diagnostic:
+            print(f"    {file.diagnostic}")
 
     print(" ")
     print(

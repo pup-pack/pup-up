@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/release-pypi.yml (ALL-PY-SRC-PYPI-REPOS)
 # ============================================================
-# Updated: 2026-08-13
+# Updated: 2026-12-11 ADD RETRY
 #
 # WHY: Publish a tagged Python package release to PyPI.
 # REQ: Trigger ONLY on version tags like v1.2.3.
@@ -24,8 +24,8 @@ permissions:
   contents: read # WHY: Workflow default is read-only; jobs elevate as needed.
 
 env:
-  PYTHONUNBUFFERED: "1"       # WHY: Real-time logging.
-  PYTHONIOENCODING: "utf-8"   # WHY: Ensure UTF-8 encoding for international characters.
+  PYTHONUNBUFFERED: "1"     # WHY: Real-time logging.
+  PYTHONIOENCODING: "utf-8" # WHY: Ensure UTF-8 encoding for international characters.
 
 concurrency:
   group: release-${{ github.ref }}
@@ -38,7 +38,7 @@ jobs:
   # 1) Validate and build once. Produces the `dist` artifact.
   # ------------------------------------------------------------
   pre-release:
-    uses: ./.github/workflows/pre-release.yml
+    uses: $/.github/workflows/pre-release.yml
 
   # ------------------------------------------------------------
   # 2) Publish the exact artifact that pre-release built and checked.
@@ -54,12 +54,14 @@ jobs:
 
     steps:
       - name: A1) Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
         # WHY: Provides git/repo context for the release step.
         # OBS: No deep history needed here; the artifact is downloaded, not rebuilt.
 
       - name: A2) Download the built distribution
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         # OBS: Major must match the upload-artifact major in pre-release.yml.
         with:
           name: dist
@@ -74,23 +76,33 @@ jobs:
         shell: bash
         run: |
           set -e
-          TAG="${{ steps.ver.outputs.plain }}"
+          TAG="${STEPS_VER_OUTPUTS_PLAIN}"
           echo "Tag version: $TAG"
           ls dist
+
           if ! ls dist/*"$TAG"*.whl dist/*"$TAG"*.tar.gz >/dev/null 2>&1; then
             echo "ERROR: Downloaded artifact version does not match tag $TAG"
             exit 1
           fi
-          echo "Artifact version matches tag."
 
-      # === RELEASE AND PUBLISH ===
+          echo "Artifact version matches tag."
+        env:
+          STEPS_VER_OUTPUTS_PLAIN: ${{ steps.ver.outputs.plain }}
+
+      # ============================================================
+      # B) RELEASE AND PUBLISH
+      # ============================================================
 
       - name: B1) Create GitHub Release and upload artifacts
-        uses: softprops/action-gh-release@v3
+        id: github-release
+        continue-on-error: true
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
           generate_release_notes: true
+          fail_on_unmatched_files: true
+          overwrite_files: true
           files: |
             dist/*.whl
             dist/*.tar.gz
@@ -98,6 +110,28 @@ jobs:
           prerelease: false
           make_latest: true
 
-      - name: B2) Publish to PyPI with Trusted Publishing
-        uses: pypa/gh-action-pypi-publish@release/v1
+      # WHY: GitHub Release API requests can fail transiently.
+      - name: B2) Wait before retrying GitHub Release
+        if: steps.github-release.outcome == 'failure'
+        shell: bash
+        run: sleep 30
+
+      - name: B3) Retry GitHub Release and upload artifacts
+        if: steps.github-release.outcome == 'failure'
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          files: |
+            dist/*.whl
+            dist/*.tar.gz
+          draft: false
+          prerelease: false
+          make_latest: true
+
+      - name: B4) Publish to PyPI with Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         # OBS: Uploads dist/* by default; the downloaded artifact lands in dist/.
