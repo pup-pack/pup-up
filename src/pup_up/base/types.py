@@ -31,6 +31,7 @@ class PlannedFile:
     source_path: str | None
     current_text: str | None
     desired_text: str | None
+    diagnostic: str | None = None
 
 
 @dataclass(frozen=True)

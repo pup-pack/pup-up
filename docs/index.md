@@ -61,6 +61,20 @@ should not be overwritten automatically.
 Examples include source code, tests, notebooks, data files,
 SQL files, and project-specific documentation.
 
+### Zensical Configuration
+
+A new `zensical.toml` receives the rendered template.
+For an existing file, `pup-up` fills missing settings within each table.
+Existing values take precedence, including site metadata, analytics,
+theme options, and complete arrays such as ordered JavaScript modules.
+Changing a template default leaves an existing value unchanged.
+
+The policy in `src/pup_up/templates/zensical.toml` lists project keys
+whose absence has meaning.
+For example, omitting `nav` lets Zensical discover pages automatically.
+If the TOML cannot be read or merged safely, the plan marks the file
+as protected and reports the reason.
+
 ## See Also
 
 - [API](./api.md)

@@ -11,6 +11,16 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+<!-- ---
+
+## [0.3.0] - 2026-12-15 -->
+
+### Fixed
+
+- Preserve local Zensical settings and comments when adding missing defaults.
+  Navigation stays in `[project]` even when other sections follow it.
+  Projects using automatic navigation keep it.
+
 ### Changed
 
 - Updated with pup-up.

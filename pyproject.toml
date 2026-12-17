@@ -76,7 +76,8 @@ keywords = [
 # REQ: Keep runtime dependencies minimal and focused on essential functionality.
 
 dependencies = [
-    "pup-core>=0.4.0"
+    "pup-core>=0.4.0",
+    "tomlkit>=0.13.3",
 ]
 
 # === 5. PROJECT URLS ===
