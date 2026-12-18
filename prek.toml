@@ -1,7 +1,7 @@
 # ============================================================
 # prek.toml (ALL-PY-SRC-REPOS)
 # ============================================================
-# Updated: 2026-12-11
+# Updated: 2026-12-18
 #
 # WHAT: A configuration file for automated Git hooks.
 #       Git tracks changes to project files and records them in commits.
@@ -171,7 +171,7 @@ name = "C3) Check for filename case conflicts"
 # ============================================================
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.7"
+rev = "v0.17.8"
 
 # === RUFF FORMAT PYTHON ===
 
