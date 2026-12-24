@@ -13,6 +13,9 @@ from pup_up.base.errors import PupUpError, UnsafePathError
 from pup_up.base.types import FileStatus, PlannedFile, UpdatePlan
 from pup_up.templates.zensical import merge_zensical_configuration
 
+# WHY: A special docs deploy publishes the whole site, so it supersedes the basic one.
+_BASIC_DEPLOY = Path(".github/workflows/deploy-zensical.yml")
+
 __all__ = [
     "FileReadError",
     "FileWriteError",
@@ -181,7 +184,15 @@ def _plan_one_template_file(
     current_text = _read_current_text(target.root, relative_path)
 
     custom_header = _has_custom_header(relative_path, current_text)
-    if relative_path.as_posix() in protected_paths or custom_header:
+    special_deploy = _find_special_deploy(target.root, relative_path)
+    if custom_header:
+        protection = "Preserving file marked CUSTOM."
+    elif special_deploy:
+        protection = f"Skipped because {special_deploy} supersedes it."
+    else:
+        protection = None
+
+    if relative_path.as_posix() in protected_paths or protection:
         return PlannedFile(
             path=relative_path,
             status="protected",
@@ -189,7 +200,7 @@ def _plan_one_template_file(
             source_path=f"{template_file.layer}/{template_file.template_path}",
             current_text=current_text,
             desired_text=desired_text,
-            diagnostic="Preserving file marked CUSTOM." if custom_header else None,
+            diagnostic=protection,
         )
 
     diagnostic = None
@@ -213,6 +224,19 @@ def _plan_one_template_file(
         desired_text=None if diagnostic else desired_text,
         diagnostic=diagnostic,
     )
+
+
+def _find_special_deploy(root: Path, path: Path) -> str | None:
+    """Find a special docs deploy that supersedes the basic one.
+
+    Any deploy-zensical-*.yml in the repository workflows folder counts,
+    so special versions need no registration here or in the templates.
+    """
+    if path != _BASIC_DEPLOY:
+        return None
+
+    special = sorted((root / path.parent).glob("deploy-zensical-*.yml"))
+    return special[0].name if special else None
 
 
 def _has_custom_header(path: Path, current_text: str | None) -> bool:

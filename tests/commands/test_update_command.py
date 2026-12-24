@@ -248,3 +248,48 @@ def test_custom_header_protection(
     status = "PROTECTED" if protected else "CHANGED"
     assert f"{status:13} {relative_path} [ALL]" in output
     assert target.read_text(encoding="utf-8") == (current if protected else desired)
+
+
+@pytest.mark.parametrize(
+    ("other_workflow", "superseded"),
+    [
+        ("deploy-zensical-lean.yml", True),
+        ("deploy-zensical-ga-ai.yml", True),
+        ("deploy-zensical-anything.yml", True),
+        ("deploy-vue-vite.yml", False),
+        ("ci-python-zensical.yml", False),
+    ],
+)
+@pytest.mark.parametrize("basic_present", [True, False])
+def test_special_deploy_supersedes_basic_deploy(
+    tmp_path: Path,
+    capsys: CaptureFixture[str],
+    other_workflow: str,
+    superseded: bool,
+    basic_present: bool,
+) -> None:
+    """A special docs deploy should keep the basic one from being written."""
+    basic = ".github/workflows/deploy-zensical.yml"
+    repo = tmp_path / "repo"
+    (repo / ".git").mkdir(parents=True)
+    workflows = repo / ".github" / "workflows"
+    workflows.mkdir(parents=True)
+    (workflows / other_workflow).write_text("name: other\n", encoding="utf-8")
+    if basic_present:
+        (repo / basic).write_text("name: old basic\n", encoding="utf-8")
+
+    canonical = tmp_path / "templates" / "ALL" / basic
+    canonical.parent.mkdir(parents=True)
+    canonical.write_text("name: new basic\n", encoding="utf-8")
+
+    assert update.run(root=repo, write=True, templates_path=tmp_path / "templates") == 0
+    output = capsys.readouterr().out
+
+    if superseded:
+        assert f"PROTECTED     {basic} [ALL]" in output
+        assert f"{other_workflow} supersedes it" in output
+        assert (repo / basic).exists() is basic_present
+        if basic_present:
+            assert (repo / basic).read_text(encoding="utf-8") == "name: old basic\n"
+    else:
+        assert (repo / basic).read_text(encoding="utf-8") == "name: new basic\n"

@@ -69,6 +69,14 @@ The file is reported as protected and is not overwritten,
 even when explicitly selected with `--write`.
 `CUSTOM:` comments on other lines do not protect a file.
 
+### Docs Deploy Workflows
+
+A special docs deploy supersedes the basic one.
+When `.github/workflows/` contains any `deploy-zensical-*.yml`,
+such as `deploy-zensical-lean.yml`, the basic `deploy-zensical.yml`
+is reported as protected and is not added or updated.
+An existing basic file is not removed.
+
 ### Zensical Configuration
 
 A new `zensical.toml` receives the rendered template.
