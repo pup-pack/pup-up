@@ -180,6 +180,18 @@ version = "0.1.0"
             "# .github/workflows/links.yml (CUSTOM)",
             True,
         ),
+        ("prek.toml", "# prek.toml (ALL-PY-SRC-REPOS-CUSTOM)", True),
+        ("prek.toml", "# prek.toml (all-repos-custom)", True),
+        ("prek.toml", "# prek.toml (ALL-REPOS) cUStom for this project", True),
+        ("prek.toml", "# CUSTOM prek.toml", True),
+        (
+            ".vscode/extensions.json",
+            "// SHARED STANDARD\n//\n// .vscode/extensions.json (ALL-REPOS-CUSTOM)",
+            True,
+        ),
+        ("customers.toml", "# customers.toml (ALL-REPOS)", False),
+        ("customers.toml", "# customers.toml (ALL-REPOS-CUSTOM)", True),
+        ("links.yml", "# my-links.yml (CUSTOM)", False),
         ("prek.toml", "# CUSTOM: ordinary configuration note", False),
         ("prek.toml", "# .gitattributes (ALL-REPOS + CUSTOM)", False),
         (
@@ -201,7 +213,7 @@ def test_custom_header_protection(
     header: str,
     protected: bool,
 ) -> None:
-    """Only an explicit custom file-name header should protect a managed file."""
+    """CUSTOM on the file name line should protect a managed file."""
     repo = tmp_path / "repo"
     repo.mkdir()
     (repo / ".git").mkdir()

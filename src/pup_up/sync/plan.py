@@ -2,6 +2,7 @@
 
 from collections.abc import Sequence
 from pathlib import Path
+import re
 
 from pup_core.base.types import RepositoryContext
 from pup_core.templates.baseline import list_template_files
@@ -188,7 +189,7 @@ def _plan_one_template_file(
             source_path=f"{template_file.layer}/{template_file.template_path}",
             current_text=current_text,
             desired_text=desired_text,
-            diagnostic="Preserving custom file header." if custom_header else None,
+            diagnostic="Preserving file marked CUSTOM." if custom_header else None,
         )
 
     diagnostic = None
@@ -215,23 +216,25 @@ def _plan_one_template_file(
 
 
 def _has_custom_header(path: Path, current_text: str | None) -> bool:
-    """Recognize an explicit CUSTOM annotation in a managed file-name header.
+    """Recognize a CUSTOM mark on the file name line of a managed file.
 
-    Inspect the first ten lines, where standard template headers appear.
-    Match the repository-relative file name itself; ordinary CUSTOM notes
-    are not protection markers.
+    The file name line is the first of the opening ten lines that names the
+    repository-relative file, where standard template headers appear.
+    CUSTOM may appear anywhere else on that line, in any letter case.
+    The file name itself does not count, and neither do CUSTOM notes
+    on other lines.
     """
     if current_text is None:
         return False
 
-    prefix = f"{path.as_posix()} ("
+    # WHY: Match the whole path, so links.yml does not match my-links.yml.
+    file_name = re.compile(
+        rf"(?<![\w./-])(?:\./)?{re.escape(path.as_posix())}(?![\w-]|[./]\w)"
+    )
     for line in current_text.splitlines()[:10]:
-        header = line.strip().removeprefix("#").removeprefix("//").strip()
-        header = header.replace("\\", "/").removeprefix("./")
-        if header.startswith(prefix):
-            annotation, closing, _ = header[len(prefix) :].partition(")")
-            if closing and (annotation == "CUSTOM" or annotation.endswith(" + CUSTOM")):
-                return True
+        name_line = line.replace("\\", "/")
+        if file_name.search(name_line):
+            return "custom" in file_name.sub("", name_line).lower()
 
     return False
 
