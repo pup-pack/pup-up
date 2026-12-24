@@ -99,69 +99,21 @@ Omitting `nav` keeps automatic navigation enabled.
 Review additions before using `--write`, especially if you deliberately
 omitted a plugin or another default.
 
-## Developer Command Reference
-
-<details>
-<summary>Show command reference</summary>
-
-### In a machine terminal
-
-Open a machine terminal where you want the project:
-
-```shell
-git clone https://github.com/pup-pack/pup-up
-
-cd pup-up
-code .
-```
-
-### In a VS Code terminal
-
-```shell
-uv self update
-uv python pin 3.15
-uv python install
-uv lock --upgrade
-uv sync
-
-uv run pre-commit install
-uv run pre-commit autoupdate
-
-git add -A
-uv run pre-commit run --all-files
-# repeat if changes were made
-uv run pre-commit run --all-files
-
-# run locally to test
-uv run pup-up
-uv run pup-up --diff
-uv run pup-up --write
-uv run pup-up --write .gitattributes .github/.yamllint.yml .github/workflows/links.yml
-
-# types, tests, docs
-uv run ty check
-uv run python -m pytest
-uv run python -m zensical build
-
-# save progress
-git add -A
-git commit -m "update"
-git push -u origin main
-```
-
-</details>
-
-## Documentation
-
-- [Documentation](https://pup-pack.github.io/pup-up/)
-
 ## Annotations
 
 [.annotations/annotations.md](https://github.com/pup-pack/pup-up/blob/main/.annotations/annotations.md)
 
+## Changelog
+
+[CHANGELOG.md](https://github.com/pup-pack/pup-up/blob/main/CHANGELOG.md)
+
 ## Citation
 
 [CITATION.cff](https://github.com/pup-pack/pup-up/blob/main/CITATION.cff)
+
+## Documentation
+
+- [Documentation](https://pup-pack.github.io/pup-up/)
 
 ## License
 

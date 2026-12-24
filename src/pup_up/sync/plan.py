@@ -60,6 +60,7 @@ def build_update_plan(
     template_files = list_template_files(
         snapshot=snapshot,
         layers=list(layers),
+        repo_root=target.root,
     )
 
     for template_file in template_files:

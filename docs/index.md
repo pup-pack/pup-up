@@ -48,6 +48,8 @@ The standard layer model increases in specificity:
 - `ALL-PY` for Python repository tooling.
 - `ALL-PY-SRC` for Python repositories with a `src/` package layout.
 - `ALL-PY-SRC-PYPI` for publishable Python `src/` package repositories.
+- `ALL-LEAN` for SE Lean repositories, which have `lakefile.toml`,
+  `lean-toolchain`, `SE_MANIFEST.toml`, `SE/`, and `SETest/`.
 
 Layers are additive across managed files while allowing a more specific
 layer to supersede an earlier version of the same file.
@@ -57,6 +59,9 @@ add `"Private :: Do Not Upload"` to `classifiers` in `pyproject.toml`.
 It keeps the other Python layers but not `ALL-PY-SRC-PYPI`.
 PyPI also refuses uploads that have this classifier.
 Delete the line to publish the package.
+
+Files in `ALL-IF-PRESENT` are updated in any repository that already has them.
+They are never added.
 
 ## Managed and Preserved Surfaces
 

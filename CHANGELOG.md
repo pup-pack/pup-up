@@ -13,6 +13,16 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.7.0] - 2026-12-24
+
+### Added
+
+- Update files in the `ALL-IF-PRESENT` template folder only when the repository
+  already has them, and never add them.
+- Offer the `ALL-LEAN` template layer to SE Lean repositories.
+
+---
+
 ## [0.6.0] - 2026-12-23
 
 ### Changed
@@ -328,7 +338,8 @@ git push origin :refs/tags/vX.Z.Y
 
 ## Links
 
-[Unreleased]: https://github.com/pup-pack/pup-up/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/pup-pack/pup-up/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.7.0
 [0.6.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.6.0
 [0.5.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.5.0
 [0.4.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.4.0
