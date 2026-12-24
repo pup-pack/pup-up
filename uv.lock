@@ -299,11 +299,11 @@ wheels = [
 
 [[package]]
 name = "pup-core"
-version = "0.4.0"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/02/d3/23edf7cf7f75f1a31ac6b54408728437c85cbd47651e6f6428abdb859388/pup_core-0.4.0.tar.gz", hash = "sha256:17ded6e2891ddd6849aea895fc0b470f72e723f63503a00b5afc82bb9d234af8", size = 32432, upload-time = "2026-12-17T01:36:50.575Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6c/26/66d961b413137fc068b7677df1607ac4536a0fc528168bf6f2377be1c29c/pup_core-0.5.0.tar.gz", hash = "sha256:c086031df6fefe8f026ec6621e746699755170a1ec38576e624470380e99b3ed", size = 32668, upload-time = "2026-12-24T02:43:02.298Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2a/a0/6d7ec8639e6ef7bd16e800215d241ecebed37e7a176c876938ec7fe95ec9/pup_core-0.4.0-py3-none-any.whl", hash = "sha256:c9c05f74a940af9f44f199df76608108e05f138844866ed34233a11831d8e6ba", size = 35502, upload-time = "2026-12-17T01:36:49.579Z" },
+    { url = "https://files.pythonhosted.org/packages/af/15/658a1a57df07112694c8b0eaa83e9ab8411d24c16b3fff39165f181d5798/pup_core-0.5.0-py3-none-any.whl", hash = "sha256:e6fc0915341a5b984a928ef3d726defb6959d12ea246e9ee82b2c7fa022f0338", size = 35681, upload-time = "2026-12-24T02:43:01.067Z" },
 ]
 
 [[package]]
@@ -329,7 +329,7 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "pup-core", specifier = ">=0.4.0" },
+    { name = "pup-core", specifier = ">=0.5.0" },
     { name = "tomlkit", specifier = ">=0.13.3" },
 ]
 

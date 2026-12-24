@@ -52,6 +52,12 @@ The standard layer model increases in specificity:
 Layers are additive across managed files while allowing a more specific
 layer to supersede an earlier version of the same file.
 
+To keep a repository from being treated as publishable,
+add `"Private :: Do Not Upload"` to `classifiers` in `pyproject.toml`.
+It keeps the other Python layers but not `ALL-PY-SRC-PYPI`.
+PyPI also refuses uploads that have this classifier.
+Delete the line to publish the package.
+
 ## Managed and Preserved Surfaces
 
 A managed surface is a file that can be updated from the canonical baseline.

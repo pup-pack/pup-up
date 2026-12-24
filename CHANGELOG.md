@@ -13,6 +13,16 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.6.0] - 2026-12-23
+
+### Changed
+
+- Do not offer the PyPI workflows when `pyproject.toml` has a
+  `Private ::` classifier, such as `"Private :: Do Not Upload"`.
+- Updated to pup-core v0.5.0.
+
+---
+
 ## [0.5.0] - 2026-12-23
 
 ### Added
@@ -318,7 +328,8 @@ git push origin :refs/tags/vX.Z.Y
 
 ## Links
 
-[Unreleased]: https://github.com/pup-pack/pup-up/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/pup-pack/pup-up/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.6.0
 [0.5.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.5.0
 [0.4.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.4.0
 [0.3.1]: https://github.com/pup-pack/pup-up/releases/tag/v0.3.1
