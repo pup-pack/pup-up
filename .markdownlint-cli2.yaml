@@ -1,7 +1,10 @@
 # ============================================================
+# SHARED STANDARD: DO NOT EDIT WITHOUT EXPLICIT AUTHORIZATION
+# SOURCE: https://github.com/pup-pack/templates
+# ============================================================
 # .markdownlint-cli2.yaml (ALL-PY-SRC-PYPI REPOS)
 # ============================================================
-# Updated: 2026-12-06
+# Updated: 2026-12-23
 #
 # WHY: Check authored Markdown while ignoring generated output,
 # dependency directories, virtual environments, caches, and build artifacts.
@@ -31,6 +34,10 @@ ignores:
   - "node_modules/**"
   - "**/node_modules/**"
 
+  # WHY: Lean build output and downloaded packages are not authored Markdown.
+  - ".lake/**"
+  - "**/.lake/**"
+
   # WHY: Build and distribution output is generated.
   - "build/**"
   - "**/build/**"
@@ -59,6 +66,7 @@ ignores:
 
   # WHY: Extensionless repository metadata files are not authored Markdown.
   - "LICENSE"
+  - "NOTICE"
   - "CODEOWNERS"
   - ".github/CODEOWNERS"
   - "**/CODEOWNERS"

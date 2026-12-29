@@ -76,7 +76,7 @@ keywords = [
 # REQ: Keep runtime dependencies minimal and focused on essential functionality.
 
 dependencies = [
-    "pup-core>=0.6.0",
+    "pup-core>=0.7.0",
     "tomlkit>=0.13.3",
 ]
 
