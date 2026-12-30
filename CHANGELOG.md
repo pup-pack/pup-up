@@ -302,6 +302,9 @@ uv run python -c "import shutil; from pathlib import Path; shutil.rmtree(Path('d
 
 uv build
 uvx twine check dist/*
+
+# run the built package
+uvx --from (Get-Item dist/*.whl).FullName pup-up --version
 ```
 
 <!-- markdownlint-enable MD013 -->
@@ -324,6 +327,11 @@ git push origin vX.Y.Z
 ### Task 4. Verify Publication
 
 Verify that the GitHub Release and PyPI publication succeeded.
+Confirm that PyPI serves the new version.
+
+```shell
+uvx pup-up@latest --version
+```
 
 ## Release Recovery (Only As Needed)
 
