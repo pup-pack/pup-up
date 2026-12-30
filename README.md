@@ -23,6 +23,8 @@ width="110">
 
 > Opinionated professional Python project template synchronizer
 
+Part of the PUP Pack (Professional Upkeep of Projects).
+
 ## Purpose
 
 Professional Python repositories commonly share infrastructure such as:
@@ -111,10 +113,18 @@ omitted a plugin or another default.
 
 [CITATION.cff](https://github.com/pup-pack/pup-up/blob/main/CITATION.cff)
 
+## Contributing
+
+[CONTRIBUTING.md](https://github.com/pup-pack/pup-up/blob/main/CONTRIBUTING.md)
+
 ## Documentation
 
-- [Documentation](https://pup-pack.github.io/pup-up/)
+[Documentation](https://pup-pack.github.io/pup-up/)
 
 ## License
 
 [MIT](https://github.com/pup-pack/pup-up/blob/main/LICENSE)
+
+## PUP Pack
+
+[Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack)

@@ -13,6 +13,19 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.8.0] - 2026-12-30
+
+### Added
+
+- `--version` option.
+
+### Fixed
+
+- Report mistakes such as a wrong `--root`, `--ref`, or file name in one clear line
+  instead of a traceback.
+
+---
+
 ## [0.7.0] - 2026-12-24
 
 ### Added
@@ -239,6 +252,8 @@ Recommended on Windows. Keep tools updated and check Markdown (requires extra to
 ```shell
 git update-git-for-windows
 uv self update
+
+$env:GITHUB_TOKEN = gh auth token
 uvx pup-clean@latest
 uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
@@ -256,6 +271,8 @@ for security findings.
 Informational/ignored and some suppressed are fine.
 
 ```shell
+$env:GITHUB_TOKEN = gh auth token
+uvx pup-up@latest --write
 uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
 uvx zizmor@latest .github/
 ```
@@ -270,8 +287,7 @@ uvx --with packaging validate-pyproject pyproject.toml
 uvx pup-check@latest
 ```
 
-Preview documentation site. Click the provided web address <http://localhost:8000>.
-Hit CTRL+c to quit.
+Recommended. Check docs. CTRL+c to quit.
 
 ```shell
 uv run python -m zensical serve
@@ -338,13 +354,14 @@ Use only to correct an erroneous tag, not to retry a failed workflow.
 Do not reuse versions already published to PyPI or archived by Zenodo.
 
 ```shell
-git tag -d vX.Z.Y
-git push origin :refs/tags/vX.Z.Y
+git tag -d vX.Y.Z
+git push origin :refs/tags/vX.Y.Z
 ```
 
 ## Links
 
-[Unreleased]: https://github.com/pup-pack/pup-up/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/pup-pack/pup-up/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.8.0
 [0.7.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.7.0
 [0.6.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.6.0
 [0.5.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.5.0

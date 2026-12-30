@@ -109,4 +109,9 @@ as protected and reports the reason.
 
 ## See Also
 
-- [API](./api.md)
+- [API Reference](./api.md)
+- [Source Repository](https://github.com/pup-pack/pup-up)
+- [PyPI Package](https://pypi.org/project/pup-up/)
+- [Contributing](https://github.com/pup-pack/pup-up/blob/main/CONTRIBUTING.md)
+- [Changelog](https://github.com/pup-pack/pup-up/blob/main/CHANGELOG.md)
+- [Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack)
