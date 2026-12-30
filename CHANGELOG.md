@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated `sit.ps1` and `sit.sh` to stop on type errors.
+
 ---
 
 ## [0.8.0] - 2026-12-30
