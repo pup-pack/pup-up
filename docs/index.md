@@ -114,4 +114,8 @@ as protected and reports the reason.
 - [PyPI Package](https://pypi.org/project/pup-up/)
 - [Contributing](https://github.com/pup-pack/pup-up/blob/main/CONTRIBUTING.md)
 - [Changelog](https://github.com/pup-pack/pup-up/blob/main/CHANGELOG.md)
-- [Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack)
+
+## PUP Pack
+
+This command-line tool is part of the
+[Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack).
