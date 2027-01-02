@@ -12,6 +12,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.8.1] - 2027-01-02
+
 ### Changed
 
 - Updated `sit.ps1` and `sit.sh` to stop on type errors.
@@ -20,6 +24,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 ### Fixed
 
 - Files are written with LF line endings on every operating system.
+
+### Removed
+
+- `sit.ps1` and `sit.sh`, which `pup-sit` replaces.
 
 ---
 
@@ -349,7 +357,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/pup-pack/pup-up/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/pup-pack/pup-up/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/pup-pack/pup-up/releases/tag/v0.8.1
 [0.8.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.8.0
 [0.7.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.7.0
 [0.6.0]: https://github.com/pup-pack/pup-up/releases/tag/v0.6.0
@@ -368,4 +377,4 @@ git push origin :refs/tags/vX.Y.Z
 [0.0.1]: https://github.com/pup-pack/pup-up/releases/tag/v0.0.1
 
 <!-- markdownlint-enable MD013 (long line) -->
-<!-- markdownlint-enable MD024 (repeated sections) --> -->
+<!-- markdownlint-enable MD024 (repeated sections) -->
