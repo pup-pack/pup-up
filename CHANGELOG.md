@@ -17,6 +17,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Updated `sit.ps1` and `sit.sh` to stop on type errors.
 - Streamlined CHANGELOG.md.
 
+### Fixed
+
+- Files are written with LF line endings on every operating system.
+
 ---
 
 ## [0.8.0] - 2026-12-30
@@ -267,14 +271,24 @@ $env:GITHUB_TOKEN = gh auth token
 # Update supporting files.
 uvx pup-up@latest --write
 
-# Get project situated for pushing.
+# Run the hooks twice. The first run may fix files. The second must pass.
+git add .
+uvx prek run --all-files
+git add .
+uvx prek run --all-files
+
+# Commit. pup-sit stops if there are uncommitted changes.
+git commit -m "Update shared files"
+
+# Preview the commands, then get project situated for pushing.
 uvx pup-sit@latest
+uvx pup-sit@latest --write
 
 # Test the CUSTOM built package.
 uvx --from (Get-Item dist/*.whl).FullName pup-up --version
 ```
 
-If `pup-sit` stops, fix the problem it shows and run it again.
+If `pup-sit` stops, fix the problem it shows, commit, and run it again.
 Optional: Check the docs (CTRL+C to quit).
 
 ```shell

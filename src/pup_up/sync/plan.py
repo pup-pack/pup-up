@@ -146,7 +146,9 @@ def write_update_plan(plan: UpdatePlan) -> None:
 
         try:
             target_path.parent.mkdir(parents=True, exist_ok=True)
-            target_path.write_text(file.desired_text, encoding="utf-8")
+            # REQ: Always write LF line endings, on every operating system. Do not remove newline.
+            # WHY: Without it, Python writes CRLF on Windows.
+            target_path.write_text(file.desired_text, encoding="utf-8", newline="\n")
         except OSError as exc:
             raise FileWriteError(
                 f"Could not write managed file: {target_path}"
